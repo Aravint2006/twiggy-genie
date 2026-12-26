@@ -17,3 +17,5 @@ if not DATA_DIR.is_absolute():
     DATA_DIR = (ROOT / "backend" / DATA_DIR).resolve()
 TOKEN_TTL_DAYS = int(os.getenv("TOKEN_TTL_DAYS", "60"))
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+CONFIRMATION_TTL_SECONDS = int(os.getenv("CONFIRMATION_TTL_SECONDS", "300"))
+SIM_STEP_SECONDS = int(os.getenv("SIM_STEP_SECONDS", "30"))
