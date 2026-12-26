@@ -31,13 +31,13 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def client():
     with TestClient(app) as c:
         yield c
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def make_user(client):
     def make(**profile):
         body = {"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", **profile}
