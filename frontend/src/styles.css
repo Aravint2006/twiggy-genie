@@ -9,3 +9,34 @@ main{display:grid;grid-template-columns:1fr 300px;height:100dvh}
 .user{align-self:flex-end;background:#ffe3cc}.genie{background:#fff;border:1px solid #eee}
 details{font-size:13px;color:#666}pre{max-height:200px;overflow:auto}aside{border-left:1px solid #eee;padding:16px;overflow:auto}
 @media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:70dvh auto;height:auto}}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid #e5d8c8;
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.markdown-body th {
+  background-color: #fff3e6;
+  color: #333;
+  font-weight: 600;
+}
+
+.markdown-body tr:nth-child(even) {
+  background-color: #fdfaf6;
+}
+
+.markdown-body p {
+  margin: 6px 0;
+}

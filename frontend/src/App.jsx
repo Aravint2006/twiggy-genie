@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import ReactMarkdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
@@ -94,8 +96,10 @@ function Chat({ token, logout }) {
       <section className="chat">
         <header><b>Twiggy Genie</b><button className="link" onClick={logout}>Log out</button></header>
         <div className="log">
-          {items.map((m, i) => m.role === 'tool'
-            ? <details key={i}><summary>{m.result?.error ? '✗' : '✓'} {m.name}</summary><pre>{JSON.stringify({ args: m.args, result: m.result }, null, 1)}</pre></details>
+        {items.map((m, i) => m.role === 'tool'
+          ? <details key={i}><summary>{m.result?.error ? '✗' : '✓'} {m.name}</summary><pre>{JSON.stringify({ args: m.args, result: m.result }, null, 1)}</pre></details>
+          : m.role === 'genie'
+            ? <div key={i} className="genie markdown-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{m.text}</ReactMarkdown></div>
             : <div key={i} className={m.role}>{m.text}</div>)}
           {busy && <div>…</div>}
         </div>
