@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 
@@ -52,6 +52,10 @@ function Chat({ token, logout }) {
   const [cart, setCart] = useState({ items: [], total: 0 })
   const [orderId, setOrderId] = useState(null)
   const [order, setOrder] = useState(null)
+  const logEndRef = useRef(null)
+  useEffect(() => {
+    logEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [items, busy])
   const loadCart = () => api('/api/cart', token).then(r => r.json()).then(setCart).catch(() => {})
   useEffect(() => { loadCart() }, [])
   useEffect(() => {
@@ -96,12 +100,13 @@ function Chat({ token, logout }) {
       <section className="chat">
         <header><b>Twiggy Genie</b><button className="link" onClick={logout}>Log out</button></header>
         <div className="log">
-        {items.map((m, i) => m.role === 'tool'
-          ? <details key={i}><summary>{m.result?.error ? '✗' : '✓'} {m.name}</summary><pre>{JSON.stringify({ args: m.args, result: m.result }, null, 1)}</pre></details>
-          : m.role === 'genie'
-            ? <div key={i} className="genie markdown-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{m.text}</ReactMarkdown></div>
-            : <div key={i} className={m.role}>{m.text}</div>)}
+          {items.map((m, i) => m.role === 'tool'
+            ? <details key={i}><summary>{m.result?.error ? '✗' : '✓'} {m.name}</summary><pre>{JSON.stringify({ args: m.args, result: m.result }, null, 1)}</pre></details>
+            : m.role === 'genie'
+              ? <div key={i} className="genie markdown-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{m.text}</ReactMarkdown></div>
+              : <div key={i} className={m.role}>{m.text}</div>)}
           {busy && <div>…</div>}
+          <div ref={logEndRef} />
         </div>
         <form onSubmit={e => { e.preventDefault(); send(text) }}>
           <input value={text} onChange={e => setText(e.target.value)} placeholder="Something spicy under ₹300" />
