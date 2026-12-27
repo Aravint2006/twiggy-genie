@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
+from .agent import router as genie_router
 from .auth import router as auth_router
 from .config import CORS_ORIGINS
 from .mcp_server import McpAuth, mcp
@@ -25,6 +26,7 @@ app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS,
                    allow_methods=["*"], allow_headers=["*"])
 app.include_router(auth_router)
 app.include_router(commerce_router)
+app.include_router(genie_router)
 
 
 @app.exception_handler(CommerceError)

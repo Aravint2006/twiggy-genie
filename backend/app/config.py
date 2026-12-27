@@ -19,3 +19,6 @@ TOKEN_TTL_DAYS = int(os.getenv("TOKEN_TTL_DAYS", "60"))
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
 CONFIRMATION_TTL_SECONDS = int(os.getenv("CONFIRMATION_TTL_SECONDS", "300"))
 SIM_STEP_SECONDS = int(os.getenv("SIM_STEP_SECONDS", "30"))
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+LLM_MODEL = os.getenv("LLM_MODEL") or "openai/gpt-oss-120b"
+MCP_URL = os.getenv("MCP_URL") or f"http://127.0.0.1:{os.getenv('PORT', '8000')}/mcp"
