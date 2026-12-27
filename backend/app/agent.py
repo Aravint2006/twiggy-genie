@@ -49,7 +49,7 @@ def new_allergens(text: str) -> set[str]:
 
 async def llm(messages, tools):
     """Yield ('delta', text) while streaming, then ('message', full_message)."""
-    body = {"model": LLM_MODEL, "messages": messages, "tools": tools, "stream": True, "temperature": 0.2}
+    body = {"model": LLM_MODEL, "messages": messages, "tools": tools, "stream": True, "stream_options": {"include_usage": True}, "temperature": 0.2}
     content, calls = "", {}
     async with httpx.AsyncClient(timeout=60) as http:
         for attempt in range(3):
@@ -62,7 +62,11 @@ async def llm(messages, tools):
                 async for line in r.aiter_lines():
                     if not line.startswith("data: ") or line.endswith("[DONE]"):
                         continue
-                    choices = json.loads(line[6:]).get("choices")
+                    chunk = json.loads(line[6:])
+                    usage = chunk.get("usage") or (chunk.get("x_groq") or {}).get("usage")
+                    if usage:
+                        yield "usage", usage
+                    choices = chunk.get("choices")
                     if not choices:
                         continue
                     delta = choices[0]["delta"]
@@ -131,6 +135,9 @@ async def turn(token, profile, text):
                         if kind == "delta":
                             said += value
                             yield {"type": "text", "text": value}
+                        elif kind == "usage":
+                            yield {"type": "usage", "input": value["prompt_tokens"],
+                                   "output": value["completion_tokens"]}
                         else:
                             message = value
                     history.append(message)
