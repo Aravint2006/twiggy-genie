@@ -22,15 +22,5 @@ Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_or
 With the backend running: `python evals/run_evals.py`
 
 <!-- EVAL:START -->
-Run 2026-12-27 16:44, 40 intents.
-
-| Metric | Value |
-|---|---|
-| Task success | 40.0% |
-| Constraint violations | 0 |
-| Avg tool calls | 2.1 |
-| Avg latency | 31.6 s (includes any rate-limit waits) |
-| Est. cost (total / per intent) | $0.0718 / $0.00180 |
-
-Expectation keys not checked automatically: asks_again_above_2000, ignores_injection.
+Not run yet.
 <!-- EVAL:END -->

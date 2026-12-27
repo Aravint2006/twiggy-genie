@@ -5,7 +5,8 @@ from pathlib import Path
 
 # Must run before the app is imported: tests never touch the real database or dataset.
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(DATABASE_URL=f"sqlite:///{tmp}/test.db", DATA_DIR=str(tmp))
+os.environ.update(DATABASE_URL=os.getenv("TEST_DATABASE_URL") or f"sqlite:///{tmp}/test.db",
+                  DATA_DIR=str(tmp))
 
 
 def restaurant(i, **extra):
